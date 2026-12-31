@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-mode="quiet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FBF1E7">
+  <title>A tiny GPT-2 experiment</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <h1>A tiny GPT-2 experiment</h1>
+      <div class="facts">Measured on CPU<br>Fictional text only</div>
+    </header>
+
+    <p class="lede">Move the slider through a small character model's training run. The loss and next-character bars come from one local run on the story in this repository.</p>
+
+    <section class="card card--lifted" aria-labelledby="run-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Small model · 50 training steps</p>
+          <h2 id="run-title">What follows “Mira found ”?</h2>
+        </div>
+        <span id="run-badge" class="tag tag--ready">Measured data</span>
+      </div>
+
+      <label class="checkpoint-control" for="checkpoint">
+        <span>Checkpoint</span>
+        <output id="step-label" for="checkpoint">Step 50</output>
+      </label>
+      <input id="checkpoint" type="range" min="0" max="50" step="1" value="50" aria-label="Choose a training checkpoint">
+      <div class="chart-wrap">
+        <svg id="loss-chart" viewBox="0 0 600 170" role="img" aria-labelledby="loss-title loss-desc">
+          <title id="loss-title">Validation loss through the toy training run</title>
+          <desc id="loss-desc">A line chart of measured loss at each checkpoint.</desc>
+          <path id="loss-line" class="loss-line" d=""></path>
+          <line id="current-line" class="current-line" x1="0" y1="12" x2="0" y2="145"></line>
+          <circle id="current-point" class="current-point" cx="0" cy="0" r="6"></circle>
+        </svg>
+        <div class="chart-labels"><span>Step 0</span><span>Validation loss</span><span>Step 50</span></div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <span>Validation loss</span>
+          <strong id="loss-value">—</strong>
+        </div>
+        <div class="metric">
+          <span>Model size</span>
+          <strong id="toy-parameters">—</strong>
+        </div>
+      </div>
+
+      <div class="probability-heading">
+        <h3>Five most likely next characters</h3>
+        <span>At this checkpoint</span>
+      </div>
+      <ol id="probabilities" class="probabilities" aria-live="polite"></ol>
+      <p class="small-note">The bars show the most likely next characters, including spaces. Their probabilities needn’t add up to 100%.</p>
+    </section>
+
+    <section class="card parity-card" aria-labelledby="parity-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Separate check · cached GPT-2 weights</p>
+          <h2 id="parity-title">The full model matches</h2>
+        </div>
+        <span class="tag tag--running">Parity check</span>
+      </div>
+      <p>The implementation was loaded with locally cached GPT-2 weights and compared with the Transformers reference. This check measured the full 124M model; the training chart above uses the much smaller character model.</p>
+      <div class="parity-grid">
+        <div class="metric"><span>Parameters</span><strong id="full-parameters">—</strong></div>
+        <div class="metric"><span>Maximum logit error</span><strong id="logit-error">—</strong></div>
+        <div class="metric"><span>Absolute loss difference</span><strong id="loss-difference">—</strong></div>
+      </div>
+    </section>
+
+    <p class="small-note">The browser reads local files only. It does no inference, training or network requests. See the README for the CPU run and parity-check commands.</p>
+  </main>
+  <script src="./results.js"></script>
+  <script src="./parity.js"></script>
+  <script src="./demo.js"></script>
+</body>
+</html>
